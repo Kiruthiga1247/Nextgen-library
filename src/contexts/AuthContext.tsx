@@ -10,7 +10,8 @@ import {
   type User as FirebaseUser,
 } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
-import { auth, db } from '../lib/firebase';
+import { auth, db, isFirebaseConfigured } from '../lib/firebase';
+import { demoStore } from '../services/demoStore';
 import type { AppUser } from '../types';
 
 interface AuthContextValue {
@@ -44,12 +45,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const refreshUser = async () => {
+    if (!isFirebaseConfigured) {
+      const demoUser = demoStore.getCurrentUser();
+      setAppUser(demoUser);
+      setFirebaseUser(demoUser as unknown as FirebaseUser | null);
+      return;
+    }
     if (firebaseUser) {
       await fetchAppUser(firebaseUser.uid);
     }
   };
 
   useEffect(() => {
+    if (!isFirebaseConfigured) {
+      return demoStore.onAuthChange((demoUser) => {
+        setAppUser(demoUser);
+        setFirebaseUser(demoUser as unknown as FirebaseUser | null);
+        setLoading(false);
+      });
+    }
+
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setFirebaseUser(user);
       if (user) {

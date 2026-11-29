@@ -4,11 +4,13 @@ import {
   query,
   where,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, isFirebaseConfigured } from '../lib/firebase';
+import { demoStore } from './demoStore';
 import type { LibraryStats } from '../types';
 
 export const statsService = {
   async getLibraryStats(): Promise<LibraryStats> {
+    if (!isFirebaseConfigured) return demoStore.getStats();
     const [booksSnap, copiesSnap, reservationsSnap, loansSnap] = await Promise.all([
       getDocs(query(collection(db, 'books'), where('isArchived', '==', false))),
       getDocs(collection(db, 'bookCopies')),

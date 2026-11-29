@@ -11,13 +11,11 @@ import { Pagination } from '../../components/ui/Pagination';
 import { loanService } from '../../services/loanService';
 import { copyService } from '../../services/copyService';
 import { bookService } from '../../services/bookService';
+import { authService } from '../../services/authService';
 import { issueBookSchema, type IssueBookFormData } from '../../schemas';
-import type { Loan, BookCopy, Book } from '../../types';
+import type { Loan, BookCopy, Book, AppUser } from '../../types';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../contexts/AuthContext';
-import { collection, getDocs, query, where } from 'firebase/firestore';
-import { db } from '../../lib/firebase';
-import type { AppUser } from '../../types';
 
 const PAGE_SIZE = 15;
 
@@ -49,10 +47,10 @@ export function AdminLoansPage() {
   useEffect(() => { fetchLoans(); }, []);
 
   const openIssueModal = async () => {
-    const [copies, allBooks, usersSnap] = await Promise.all([
+    const [copies, allBooks, studentUsers] = await Promise.all([
       copyService.getByStatus('available'),
       bookService.getAll(false),
-      getDocs(query(collection(db, 'users'), where('role', '==', 'student'))),
+      authService.getStudents(),
     ]);
     const bookMap = new Map(allBooks.map((b) => [b.id, b]));
     const copiesWithBook = copies
@@ -60,7 +58,7 @@ export function AdminLoansPage() {
       .map((c) => ({ ...c, book: bookMap.get(c.bookId)! }));
 
     setAvailableCopies(copiesWithBook);
-    setStudents(usersSnap.docs.map((d) => ({ uid: d.id, ...d.data() } as AppUser)));
+    setStudents(studentUsers);
     reset({});
     setShowIssueModal(true);
   };

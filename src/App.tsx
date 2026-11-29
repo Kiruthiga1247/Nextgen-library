@@ -9,6 +9,7 @@ import { SearchPage } from './pages/SearchPage';
 import { BookDetailPage } from './pages/BookDetailPage';
 import { LoginPage } from './pages/LoginPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { AboutPage } from './pages/AboutPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 // Student pages
@@ -32,6 +33,7 @@ export default function App() {
             {/* Public */}
             <Route index element={<HomePage />} />
             <Route path="search" element={<SearchPage />} />
+            <Route path="about" element={<AboutPage />} />
             <Route path="books/:id" element={<BookDetailPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="register" element={<RegisterPage />} />

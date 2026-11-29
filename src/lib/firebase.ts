@@ -1,11 +1,20 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-import { firebaseConfig } from './firebaseConfig';
+import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
+import { getAuth, type Auth } from 'firebase/auth';
+import { getFirestore, type Firestore } from 'firebase/firestore';
+import { firebaseConfig, isFirebaseConfigured } from './firebaseConfig';
 
-// Only initialize once (important for HMR in dev)
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+let app: FirebaseApp | null = null;
+let authInstance: Auth | null = null;
+let dbInstance: Firestore | null = null;
 
-export const auth = getAuth(app);
-export const db = getFirestore(app);
+if (isFirebaseConfigured) {
+  // Only initialize once (important for HMR in dev)
+  app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
+  authInstance = getAuth(app);
+  dbInstance = getFirestore(app);
+}
+
+export const auth = authInstance as Auth;
+export const db = dbInstance as Firestore;
+export { isFirebaseConfigured };
 export default app;

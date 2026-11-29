@@ -7,7 +7,8 @@ import {
   getDocs,
   serverTimestamp,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, isFirebaseConfigured } from '../lib/firebase';
+import { demoStore } from './demoStore';
 import type { AuditLog, AuditAction } from '../types';
 
 const COLLECTION = 'auditLogs';
@@ -21,6 +22,10 @@ export const auditService = {
     targetId: string;
     details?: Record<string, unknown>;
   }): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.logAudit(params);
+      return;
+    }
     try {
       await addDoc(collection(db, COLLECTION), {
         actorId: params.actorId,
@@ -38,6 +43,7 @@ export const auditService = {
   },
 
   async getRecent(count = 50): Promise<AuditLog[]> {
+    if (!isFirebaseConfigured) return demoStore.getRecentAudits(count);
     const q = query(
       collection(db, COLLECTION),
       orderBy('timestamp', 'desc'),

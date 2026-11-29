@@ -12,7 +12,8 @@ import {
   type QueryDocumentSnapshot,
   type DocumentData,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, isFirebaseConfigured } from '../lib/firebase';
+import { demoStore } from './demoStore';
 import type { Reservation, ReservationStatus } from '../types';
 import { auditService } from './auditService';
 
@@ -24,11 +25,13 @@ function docToReservation(snap: QueryDocumentSnapshot<DocumentData>): Reservatio
 
 export const reservationService = {
   async getById(id: string): Promise<Reservation | null> {
+    if (!isFirebaseConfigured) return demoStore.getReservationById(id);
     const snap = await getDoc(doc(db, COLLECTION, id));
     return snap.exists() ? ({ id: snap.id, ...snap.data() } as Reservation) : null;
   },
 
   async getByStudent(studentId: string): Promise<Reservation[]> {
+    if (!isFirebaseConfigured) return demoStore.getReservationsByStudent(studentId);
     const q = query(
       collection(db, COLLECTION),
       where('studentId', '==', studentId),
@@ -39,6 +42,7 @@ export const reservationService = {
   },
 
   async getActiveByStudentAndBook(studentId: string, bookId: string): Promise<Reservation | null> {
+    if (!isFirebaseConfigured) return demoStore.getActiveReservationByStudentAndBook(studentId, bookId);
     const q = query(
       collection(db, COLLECTION),
       where('studentId', '==', studentId),
@@ -51,6 +55,7 @@ export const reservationService = {
   },
 
   async getPending(): Promise<Reservation[]> {
+    if (!isFirebaseConfigured) return demoStore.getPendingReservations();
     const q = query(
       collection(db, COLLECTION),
       where('status', '==', 'pending'),
@@ -61,6 +66,7 @@ export const reservationService = {
   },
 
   async getAll(): Promise<Reservation[]> {
+    if (!isFirebaseConfigured) return demoStore.getAllReservations();
     const q = query(collection(db, COLLECTION), orderBy('createdAt', 'desc'));
     const snaps = await getDocs(q);
     return snaps.docs.map(docToReservation);
@@ -74,6 +80,7 @@ export const reservationService = {
     bookTitle: string;
     notes?: string;
   }): Promise<string> {
+    if (!isFirebaseConfigured) return demoStore.createReservation(params);
     // Check for duplicate active reservation
     const existing = await this.getActiveByStudentAndBook(params.studentId, params.bookId);
     if (existing) {
@@ -110,6 +117,10 @@ export const reservationService = {
     status: ReservationStatus,
     processedBy: string
   ): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.updateReservationStatus(id, status, processedBy);
+      return;
+    }
     await updateDoc(doc(db, COLLECTION, id), {
       status,
       processedBy,

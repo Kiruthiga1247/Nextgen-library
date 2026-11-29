@@ -13,7 +13,8 @@ import {
   type QueryDocumentSnapshot,
   type DocumentData,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, isFirebaseConfigured } from '../lib/firebase';
+import { demoStore } from './demoStore';
 import type { BookCopy, CopyStatus } from '../types';
 import type { BookCopyFormData } from '../schemas';
 
@@ -25,11 +26,13 @@ function docToCopy(snap: QueryDocumentSnapshot<DocumentData>): BookCopy {
 
 export const copyService = {
   async getById(id: string): Promise<BookCopy | null> {
+    if (!isFirebaseConfigured) return demoStore.getCopyById(id);
     const snap = await getDoc(doc(db, COLLECTION, id));
     return snap.exists() ? ({ id: snap.id, ...snap.data() } as BookCopy) : null;
   },
 
   async getByBook(bookId: string): Promise<BookCopy[]> {
+    if (!isFirebaseConfigured) return demoStore.getCopiesByBook(bookId);
     const q = query(
       collection(db, COLLECTION),
       where('bookId', '==', bookId),
@@ -40,6 +43,7 @@ export const copyService = {
   },
 
   async getByStatus(status: CopyStatus): Promise<BookCopy[]> {
+    if (!isFirebaseConfigured) return demoStore.getCopiesByStatus(status);
     const q = query(
       collection(db, COLLECTION),
       where('status', '==', status),
@@ -50,6 +54,7 @@ export const copyService = {
   },
 
   async getByAccession(accessionNumber: string): Promise<BookCopy | null> {
+    if (!isFirebaseConfigured) return demoStore.getCopyByAccession(accessionNumber);
     const q = query(
       collection(db, COLLECTION),
       where('accessionNumber', '==', accessionNumber)
@@ -60,6 +65,7 @@ export const copyService = {
   },
 
   async create(data: BookCopyFormData): Promise<string> {
+    if (!isFirebaseConfigured) return demoStore.createCopy(data);
     // Check for duplicate accession number
     const existing = await this.getByAccession(data.accessionNumber);
     if (existing) throw new Error(`Accession number ${data.accessionNumber} already exists.`);
@@ -81,6 +87,10 @@ export const copyService = {
   },
 
   async update(id: string, data: Partial<BookCopyFormData>): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.updateCopy(id, data);
+      return;
+    }
     const updates: Record<string, unknown> = { updatedAt: serverTimestamp() };
     const fields = ['accessionNumber', 'rackId', 'rowNumber', 'shelfId', 'status', 'condition', 'notes'] as const;
     for (const field of fields) {
@@ -96,6 +106,10 @@ export const copyService = {
   },
 
   async updateStatus(id: string, status: CopyStatus, currentLoanId?: string | null): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.updateCopyStatus(id, status, currentLoanId);
+      return;
+    }
     await updateDoc(doc(db, COLLECTION, id), {
       status,
       currentLoanId: currentLoanId ?? null,
@@ -104,10 +118,15 @@ export const copyService = {
   },
 
   async delete(id: string): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.deleteCopy(id);
+      return;
+    }
     await deleteDoc(doc(db, COLLECTION, id));
   },
 
   async getAll(): Promise<BookCopy[]> {
+    if (!isFirebaseConfigured) return demoStore.getAllCopies();
     const q = query(collection(db, COLLECTION), orderBy('accessionNumber'));
     const snaps = await getDocs(q);
     return snaps.docs.map(docToCopy);

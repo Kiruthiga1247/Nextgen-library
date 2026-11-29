@@ -13,7 +13,8 @@ import {
   type DocumentData,
   Timestamp,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, isFirebaseConfigured } from '../lib/firebase';
+import { demoStore } from './demoStore';
 import type { Loan, LoanStatus } from '../types';
 import { auditService } from './auditService';
 
@@ -25,11 +26,13 @@ function docToLoan(snap: QueryDocumentSnapshot<DocumentData>): Loan {
 
 export const loanService = {
   async getById(id: string): Promise<Loan | null> {
+    if (!isFirebaseConfigured) return demoStore.getLoanById(id);
     const snap = await getDoc(doc(db, COLLECTION, id));
     return snap.exists() ? ({ id: snap.id, ...snap.data() } as Loan) : null;
   },
 
   async getByStudent(studentId: string): Promise<Loan[]> {
+    if (!isFirebaseConfigured) return demoStore.getLoansByStudent(studentId);
     const q = query(
       collection(db, COLLECTION),
       where('studentId', '==', studentId),
@@ -40,6 +43,7 @@ export const loanService = {
   },
 
   async getActiveByStudent(studentId: string): Promise<Loan[]> {
+    if (!isFirebaseConfigured) return demoStore.getActiveLoansByStudent(studentId);
     const q = query(
       collection(db, COLLECTION),
       where('studentId', '==', studentId),
@@ -51,6 +55,7 @@ export const loanService = {
   },
 
   async getActiveByCopy(copyId: string): Promise<Loan | null> {
+    if (!isFirebaseConfigured) return demoStore.getActiveLoanByCopy(copyId);
     const q = query(
       collection(db, COLLECTION),
       where('copyId', '==', copyId),
@@ -62,6 +67,7 @@ export const loanService = {
   },
 
   async getAllActive(): Promise<Loan[]> {
+    if (!isFirebaseConfigured) return demoStore.getAllActiveLoans();
     const q = query(
       collection(db, COLLECTION),
       where('status', 'in', ['active', 'overdue']),
@@ -72,6 +78,7 @@ export const loanService = {
   },
 
   async getAll(): Promise<Loan[]> {
+    if (!isFirebaseConfigured) return demoStore.getAllLoans();
     const q = query(collection(db, COLLECTION), orderBy('issuedAt', 'desc'));
     const snaps = await getDocs(q);
     return snaps.docs.map(docToLoan);
@@ -97,6 +104,7 @@ export const loanService = {
     dueDays?: number;
     reservationId?: string;
   }): Promise<string> {
+    if (!isFirebaseConfigured) return demoStore.issueLoan(params);
     const dueDays = params.dueDays ?? 14;
     const dueAt = new Date();
     dueAt.setDate(dueAt.getDate() + dueDays);
@@ -163,6 +171,10 @@ export const loanService = {
    * Atomically updates loan status, copy status, and book available count.
    */
   async return(params: { loanId: string; returnedBy: string }): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.returnLoan(params);
+      return;
+    }
     await runTransaction(db, async (tx) => {
       const loanRef = doc(db, COLLECTION, params.loanId);
       const loanSnap = await tx.get(loanRef);
@@ -206,6 +218,7 @@ export const loanService = {
   },
 
   async updateOverdueStatuses(): Promise<number> {
+    if (!isFirebaseConfigured) return demoStore.updateOverdueStatuses();
     const now = Timestamp.now();
     const q = query(
       collection(db, COLLECTION),

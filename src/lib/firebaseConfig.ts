@@ -10,3 +10,17 @@ export const firebaseConfig = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
+
+function isConfiguredValue(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    value.trim().length > 0 &&
+    !value.includes('your-')
+  );
+}
+
+export const isFirebaseConfigured =
+  isConfiguredValue(firebaseConfig.apiKey) &&
+  isConfiguredValue(firebaseConfig.authDomain) &&
+  isConfiguredValue(firebaseConfig.projectId) &&
+  isConfiguredValue(firebaseConfig.appId);

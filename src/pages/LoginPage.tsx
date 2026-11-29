@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { BookOpen, Eye, EyeOff, Mail, Lock } from 'lucide-react';
 import { FormField, Input } from '../components/ui/FormField';
 import { authService } from '../services/authService';
+import { isFirebaseConfigured } from '../lib/firebase';
 import { loginSchema, type LoginFormData } from '../schemas';
 import toast from 'react-hot-toast';
 
@@ -102,6 +103,32 @@ export function LoginPage() {
               {loading ? 'Signing in…' : 'Sign In'}
             </button>
           </form>
+
+          {!isFirebaseConfigured && (
+            <div className="mt-5 pt-4 border-t border-slate-700/60 space-y-2">
+              <p className="text-xs text-slate-400 text-center">
+                Running in local Demo Mode (no Firebase required)
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => onSubmit({ email: 'student@college.edu', password: 'student123' })}
+                  disabled={loading}
+                  className="btn-outline btn-sm justify-center text-xs"
+                >
+                  Demo Student
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSubmit({ email: 'admin@college.edu', password: 'admin123' })}
+                  disabled={loading}
+                  className="btn-secondary btn-sm justify-center text-xs"
+                >
+                  Demo Librarian
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         <p className="text-center text-sm text-slate-500 mt-4">

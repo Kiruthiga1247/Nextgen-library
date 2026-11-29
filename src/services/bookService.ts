@@ -15,7 +15,8 @@ import {
   type QueryDocumentSnapshot,
   type DocumentData,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, isFirebaseConfigured } from '../lib/firebase';
+import { demoStore } from './demoStore';
 import type { Book } from '../types';
 import type { BookFormData } from '../schemas';
 
@@ -27,11 +28,13 @@ function docToBook(snap: QueryDocumentSnapshot<DocumentData>): Book {
 
 export const bookService = {
   async getById(id: string): Promise<Book | null> {
+    if (!isFirebaseConfigured) return demoStore.getBookById(id);
     const snap = await getDoc(doc(db, BOOKS_COLLECTION, id));
     return snap.exists() ? ({ id: snap.id, ...snap.data() } as Book) : null;
   },
 
   async getAll(includeArchived = false): Promise<Book[]> {
+    if (!isFirebaseConfigured) return demoStore.getBooks(includeArchived);
     const q = includeArchived
       ? query(collection(db, BOOKS_COLLECTION), orderBy('title'))
       : query(
@@ -47,6 +50,9 @@ export const bookService = {
     pageSize: number,
     lastDoc?: QueryDocumentSnapshot<DocumentData>
   ): Promise<{ books: Book[]; lastDoc: QueryDocumentSnapshot<DocumentData> | null }> {
+    if (!isFirebaseConfigured) {
+      return { books: demoStore.getBooks(false).slice(0, pageSize), lastDoc: null };
+    }
     let q = query(
       collection(db, BOOKS_COLLECTION),
       where('isArchived', '==', false),
@@ -69,6 +75,7 @@ export const bookService = {
   },
 
   async create(data: BookFormData): Promise<string> {
+    if (!isFirebaseConfigured) return demoStore.createBook(data);
     const authors = data.authors.split(',').map((a) => a.trim()).filter(Boolean);
     const keywords = data.keywords
       ? data.keywords.split(',').map((k) => k.trim().toLowerCase()).filter(Boolean)
@@ -100,6 +107,10 @@ export const bookService = {
   },
 
   async update(id: string, data: Partial<BookFormData>): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.updateBook(id, data);
+      return;
+    }
     const updates: Record<string, unknown> = { updatedAt: serverTimestamp() };
     if (data.title !== undefined) {
       updates.title = data.title.trim();
@@ -119,6 +130,10 @@ export const bookService = {
   },
 
   async archive(id: string): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.setBookArchived(id, true);
+      return;
+    }
     await updateDoc(doc(db, BOOKS_COLLECTION, id), {
       isArchived: true,
       updatedAt: serverTimestamp(),
@@ -126,6 +141,10 @@ export const bookService = {
   },
 
   async unarchive(id: string): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.setBookArchived(id, false);
+      return;
+    }
     await updateDoc(doc(db, BOOKS_COLLECTION, id), {
       isArchived: false,
       updatedAt: serverTimestamp(),
@@ -133,11 +152,19 @@ export const bookService = {
   },
 
   async delete(id: string): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.deleteBook(id);
+      return;
+    }
     await deleteDoc(doc(db, BOOKS_COLLECTION, id));
   },
 
   // Used internally to update aggregate counts
   async updateCounts(id: string, totalCopies: number, availableCopies: number): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.updateBookCounts(id, totalCopies, availableCopies);
+      return;
+    }
     await updateDoc(doc(db, BOOKS_COLLECTION, id), {
       totalCopies,
       availableCopies,
@@ -146,6 +173,10 @@ export const bookService = {
   },
 
   async updateRating(id: string, averageRating: number, reviewCount: number): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.updateBookRating(id, averageRating, reviewCount);
+      return;
+    }
     await updateDoc(doc(db, BOOKS_COLLECTION, id), {
       averageRating,
       reviewCount,
@@ -154,6 +185,9 @@ export const bookService = {
   },
 
   async getByCategory(category: string): Promise<Book[]> {
+    if (!isFirebaseConfigured) {
+      return demoStore.getBooks(false).filter((b) => b.category === category);
+    }
     const q = query(
       collection(db, BOOKS_COLLECTION),
       where('category', '==', category),

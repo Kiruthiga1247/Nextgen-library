@@ -10,7 +10,8 @@ import {
   type QueryDocumentSnapshot,
   type DocumentData,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, isFirebaseConfigured } from '../lib/firebase';
+import { demoStore } from './demoStore';
 import type { Review } from '../types';
 import type { ReviewFormData } from '../schemas';
 
@@ -22,6 +23,7 @@ function docToReview(snap: QueryDocumentSnapshot<DocumentData>): Review {
 
 export const reviewService = {
   async getByBook(bookId: string): Promise<Review[]> {
+    if (!isFirebaseConfigured) return demoStore.getReviewsByBook(bookId);
     const q = query(
       collection(db, COLLECTION),
       where('bookId', '==', bookId),
@@ -32,6 +34,7 @@ export const reviewService = {
   },
 
   async getByStudent(studentId: string): Promise<Review[]> {
+    if (!isFirebaseConfigured) return demoStore.getReviewsByStudent(studentId);
     const q = query(
       collection(db, COLLECTION),
       where('studentId', '==', studentId),
@@ -42,6 +45,7 @@ export const reviewService = {
   },
 
   async getStudentReviewForBook(studentId: string, bookId: string): Promise<Review | null> {
+    if (!isFirebaseConfigured) return demoStore.getStudentReviewForBook(studentId, bookId);
     const q = query(
       collection(db, COLLECTION),
       where('studentId', '==', studentId),
@@ -58,6 +62,7 @@ export const reviewService = {
     studentName: string;
     data: ReviewFormData;
   }): Promise<string> {
+    if (!isFirebaseConfigured) return demoStore.createReview(params);
     const existing = await this.getStudentReviewForBook(params.studentId, params.bookId);
     if (existing) throw new Error('You have already reviewed this book.');
 
@@ -98,6 +103,10 @@ export const reviewService = {
     studentId: string;
     data: ReviewFormData;
   }): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.updateReview(params);
+      return;
+    }
     return runTransaction(db, async (tx) => {
       const reviewRef = doc(db, COLLECTION, params.reviewId);
       const reviewSnap = await tx.get(reviewRef);
@@ -127,6 +136,10 @@ export const reviewService = {
   },
 
   async delete(params: { reviewId: string; bookId: string; studentId: string; isAdmin?: boolean }): Promise<void> {
+    if (!isFirebaseConfigured) {
+      demoStore.deleteReview(params);
+      return;
+    }
     return runTransaction(db, async (tx) => {
       const reviewRef = doc(db, COLLECTION, params.reviewId);
       const reviewSnap = await tx.get(reviewRef);
