@@ -75,38 +75,40 @@ export function AdminImportPage() {
       <AdminSidebar />
       <div className="admin-content animate-in max-w-3xl">
         <div className="flex items-center gap-3 mb-6">
-          <Upload size={22} className="text-primary-400" />
+          <div className="w-10 h-10 rounded-2xl bg-[#EEF0FF] flex items-center justify-center">
+            <Upload size={20} className="text-[#4657E8]" />
+          </div>
           <div>
-            <h1 className="font-display text-xl font-bold text-white">CSV Import / Export</h1>
-            <p className="text-slate-500 text-sm">Bulk manage your book catalogue</p>
+            <h1 className="font-display text-2xl font-bold text-[#171A2E]">CSV Import / Export</h1>
+            <p className="text-[#72758C] text-sm">Bulk manage your book catalogue</p>
           </div>
         </div>
 
         <div className="grid sm:grid-cols-2 gap-6 mb-8">
           {/* Import Card */}
           <div className="card p-6">
-            <h2 className="font-semibold text-white mb-1 flex items-center gap-2">
-              <Upload size={16} className="text-primary-400" />
+            <h2 className="font-display font-bold text-[#171A2E] mb-1 flex items-center gap-2">
+              <Upload size={16} className="text-[#4657E8]" />
               Import Books
             </h2>
-            <p className="text-slate-500 text-sm mb-4">
+            <p className="text-[#72758C] text-sm mb-4">
               Upload a CSV file with book data. Required columns: title, authors, isbn, category.
             </p>
 
             <div
-              className="border-2 border-dashed border-slate-600 hover:border-primary-500 rounded-xl p-6 text-center transition-colors cursor-pointer mb-4"
+              className="border-2 border-dashed border-slate-200 hover:border-[#4657E8] bg-[#F7F8FC]/60 rounded-2xl p-6 text-center transition-colors cursor-pointer mb-4"
               onClick={() => fileInputRef.current?.click()}
             >
-              <FileText size={28} className="text-slate-600 mx-auto mb-2" />
+              <FileText size={28} className="text-[#4657E8] mx-auto mb-2" />
               {file ? (
                 <div>
-                  <p className="text-white font-medium">{file.name}</p>
-                  <p className="text-slate-500 text-xs">{(file.size / 1024).toFixed(1)} KB</p>
+                  <p className="text-[#171A2E] font-semibold">{file.name}</p>
+                  <p className="text-[#72758C] text-xs">{(file.size / 1024).toFixed(1)} KB</p>
                 </div>
               ) : (
                 <>
-                  <p className="text-slate-400 text-sm">Click to select CSV file</p>
-                  <p className="text-slate-600 text-xs">or drag and drop</p>
+                  <p className="text-[#171A2E] font-medium text-sm">Click to select CSV file</p>
+                  <p className="text-[#72758C] text-xs mt-0.5">or drag and drop</p>
                 </>
               )}
               <input
@@ -121,13 +123,13 @@ export function AdminImportPage() {
 
             {progress && (
               <div className="mb-4">
-                <div className="flex justify-between text-xs text-slate-400 mb-1">
+                <div className="flex justify-between text-xs text-[#72758C] mb-1">
                   <span>Importing…</span>
                   <span>{progress.row}/{progress.total}</span>
                 </div>
-                <div className="h-1.5 bg-slate-700 rounded-full overflow-hidden">
+                <div className="h-2 bg-[#EEF0FF] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-primary-500 transition-all duration-200"
+                    className="h-full bg-[#4657E8] transition-all duration-200"
                     style={{ width: `${(progress.row / progress.total) * 100}%` }}
                   />
                 </div>
@@ -137,7 +139,7 @@ export function AdminImportPage() {
             <div className="flex gap-2">
               <button
                 id="import-btn"
-                className="btn-primary btn-sm flex-1 justify-center"
+                className="btn-primary btn-sm flex-1"
                 onClick={handleImport}
                 disabled={!file || importing}
               >
@@ -153,16 +155,16 @@ export function AdminImportPage() {
 
           {/* Export Card */}
           <div className="card p-6">
-            <h2 className="font-semibold text-white mb-1 flex items-center gap-2">
-              <Download size={16} className="text-emerald-400" />
+            <h2 className="font-display font-bold text-[#171A2E] mb-1 flex items-center gap-2">
+              <Download size={16} className="text-[#18B77A]" />
               Export Catalogue
             </h2>
-            <p className="text-slate-500 text-sm mb-4">
+            <p className="text-[#72758C] text-sm mb-4">
               Download all non-archived books as a CSV file with full metadata.
             </p>
             <button
               id="export-btn"
-              className="btn-success btn-md w-full justify-center mb-3"
+              className="btn-success btn-md w-full mb-4"
               onClick={handleExport}
               disabled={exporting}
             >
@@ -170,10 +172,10 @@ export function AdminImportPage() {
               {exporting ? 'Exporting…' : 'Export All Books'}
             </button>
 
-            <div className="border-t border-slate-700/50 pt-3">
-              <p className="text-slate-500 text-xs mb-2">Need the import template?</p>
+            <div className="border-t border-slate-100 pt-4">
+              <p className="text-[#72758C] text-xs mb-2">Need the import template?</p>
               <button
-                className="btn-outline btn-sm w-full justify-center"
+                className="btn-outline btn-sm w-full"
                 onClick={() => csvService.downloadTemplate()}
               >
                 <FileText size={14} />
@@ -185,19 +187,19 @@ export function AdminImportPage() {
 
         {/* Import result */}
         {result && (
-          <div className="card p-5 animate-in">
-            <h3 className="font-semibold text-white mb-3">Import Results</h3>
+          <div className="card p-6 animate-in">
+            <h3 className="font-display font-bold text-[#171A2E] mb-4">Import Results</h3>
             <div className="grid grid-cols-3 gap-4 mb-4">
-              <div className="text-center">
-                <p className="text-2xl font-bold text-white">{result.total}</p>
-                <p className="text-xs text-slate-500">Total rows</p>
+              <div className="bg-[#F7F8FC] rounded-xl p-3 text-center">
+                <p className="font-display text-2xl font-bold text-[#171A2E]">{result.total}</p>
+                <p className="text-xs text-[#72758C]">Total rows</p>
               </div>
-              <div className="text-center">
-                <p className="text-2xl font-bold text-emerald-400">{result.imported}</p>
-                <p className="text-xs text-slate-500">Imported</p>
+              <div className="bg-emerald-50 rounded-xl p-3 text-center">
+                <p className="font-display text-2xl font-bold text-[#18B77A]">{result.imported}</p>
+                <p className="text-xs text-[#72758C]">Imported</p>
               </div>
-              <div className="text-center">
-                <p className="text-2xl font-bold text-red-400">{result.skipped}</p>
+              <div className="bg-rose-50 rounded-xl p-3 text-center">
+                <p className="font-display text-2xl font-bold text-[#EF5365]">{result.skipped}</p>
                 <p className="text-xs text-slate-500">Skipped</p>
               </div>
             </div>
@@ -228,17 +230,17 @@ export function AdminImportPage() {
         )}
 
         {/* Format guide */}
-        <div className="card p-5 mt-6">
-          <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-            <BookOpen size={16} className="text-slate-400" />
+        <div className="card p-6 mt-6">
+          <h3 className="font-display font-bold text-[#171A2E] mb-3 flex items-center gap-2">
+            <BookOpen size={16} className="text-[#4657E8]" />
             CSV Format Reference
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
-                <tr className="border-b border-slate-700">
+                <tr className="border-b border-slate-200">
                   {['Column', 'Required', 'Example'].map((h) => (
-                    <th key={h} className="text-left py-2 px-3 text-slate-500 font-medium">{h}</th>
+                    <th key={h} className="text-left py-2.5 px-3 text-[#72758C] font-semibold uppercase tracking-wider">{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -254,12 +256,12 @@ export function AdminImportPage() {
                   ['description', 'No', 'A great book...'],
                   ['keywords', 'No', 'algorithms, sorting'],
                 ].map(([col, req, ex]) => (
-                  <tr key={col} className="border-b border-slate-700/30">
-                    <td className="py-2 px-3 font-mono text-primary-400">{col}</td>
-                    <td className="py-2 px-3">
-                      <span className={req === 'Yes' ? 'text-red-400' : 'text-slate-500'}>{req}</span>
+                  <tr key={col} className="border-b border-slate-100">
+                    <td className="py-2.5 px-3 font-mono font-semibold text-[#4657E8]">{col}</td>
+                    <td className="py-2.5 px-3">
+                      <span className={req === 'Yes' ? 'text-[#EF5365] font-semibold' : 'text-[#72758C]'}>{req}</span>
                     </td>
-                    <td className="py-2 px-3 text-slate-400">{ex}</td>
+                    <td className="py-2.5 px-3 text-[#72758C]">{ex}</td>
                   </tr>
                 ))}
               </tbody>

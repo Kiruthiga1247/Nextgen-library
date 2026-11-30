@@ -73,29 +73,29 @@ export function AdminReservationsPage() {
       <div className="admin-content animate-in">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h1 className="font-display text-xl font-bold text-white">Reservations</h1>
-            <p className="text-slate-500 text-sm">{filtered.length} records</p>
+            <h1 className="font-display text-2xl font-bold text-[#171A2E]">Reservations</h1>
+            <p className="text-[#72758C] text-sm">{filtered.length} records</p>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-3 mb-4">
+        <div className="flex flex-wrap gap-3 mb-5">
           <div className="relative flex-1 min-w-48">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#72758C]" />
             <input
               type="search"
-              placeholder="Search student, book…"
-              className="input pl-8 h-9 text-sm"
+              placeholder="Search student or book…"
+              className="input pl-9 h-10 text-sm"
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             />
           </div>
           <select
-            className="input h-9 text-sm !w-auto"
+            className="input h-10 text-sm !w-auto"
             value={filterStatus}
             onChange={(e) => { setFilterStatus(e.target.value); setPage(1); }}
           >
             {['all', 'pending', 'approved', 'cancelled', 'fulfilled', 'expired'].map((s) => (
-              <option key={s} value={s} className="bg-slate-800 capitalize">{s === 'all' ? 'All statuses' : s}</option>
+              <option key={s} value={s} className="bg-white text-[#171A2E] capitalize">{s === 'all' ? 'All statuses' : s}</option>
             ))}
           </select>
         </div>
@@ -103,10 +103,10 @@ export function AdminReservationsPage() {
         <div className="card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-800/50 border-b border-slate-700/50">
+              <thead className="bg-[#F7F8FC] border-b border-slate-200">
                 <tr>
                   {['Book', 'Student', 'Requested', 'Status', 'Notes', 'Actions'].map((h) => (
-                    <th key={h} className="text-left px-4 py-3 text-xs text-slate-500 font-medium uppercase tracking-wide whitespace-nowrap">
+                    <th key={h} className="text-left px-4 py-3 text-xs text-[#72758C] font-semibold uppercase tracking-wider whitespace-nowrap">
                       {h}
                     </th>
                   ))}
@@ -117,27 +117,27 @@ export function AdminReservationsPage() {
                   Array.from({ length: 5 }).map((_, i) => <TableRowSkeleton key={i} cols={6} />)
                 ) : paged.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-12 text-center text-slate-500">
-                      <Clock size={28} className="mx-auto mb-2 text-slate-700" />
+                    <td colSpan={6} className="px-4 py-12 text-center text-[#72758C]">
+                      <Clock size={28} className="mx-auto mb-2 text-slate-300" />
                       No reservations found
                     </td>
                   </tr>
                 ) : (
                   paged.map((res) => (
-                    <tr key={res.id} className="border-b border-slate-700/30 hover:bg-slate-800/30">
-                      <td className="px-4 py-3 text-white max-w-[160px] truncate">{res.bookTitle}</td>
-                      <td className="px-4 py-3">
-                        <p className="text-slate-300">{res.studentName}</p>
-                        <p className="text-xs text-slate-500">{res.studentEmail}</p>
+                    <tr key={res.id} className="border-b border-slate-100 hover:bg-[#F7F8FC]/60">
+                      <td className="px-4 py-3.5 font-semibold text-[#171A2E] max-w-[180px] truncate">{res.bookTitle}</td>
+                      <td className="px-4 py-3.5">
+                        <p className="text-[#171A2E] font-medium">{res.studentName}</p>
+                        <p className="text-xs text-[#72758C]">{res.studentEmail}</p>
                       </td>
-                      <td className="px-4 py-3 text-slate-400 text-xs">
+                      <td className="px-4 py-3.5 text-[#72758C] text-xs">
                         {res.createdAt?.toDate?.()?.toLocaleDateString() ?? '—'}
                       </td>
-                      <td className="px-4 py-3"><AvailabilityBadge status={res.status} /></td>
-                      <td className="px-4 py-3 text-slate-500 text-xs max-w-[120px] truncate">
+                      <td className="px-4 py-3.5"><AvailabilityBadge status={res.status} /></td>
+                      <td className="px-4 py-3.5 text-[#72758C] text-xs max-w-[140px] truncate">
                         {res.notes || '—'}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         {res.status === 'pending' && (
                           <div className="flex gap-1">
                             <button

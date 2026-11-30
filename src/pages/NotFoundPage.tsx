@@ -4,21 +4,20 @@ import { BookOpen, Home, Search } from 'lucide-react';
 export function NotFoundPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4">
-      <div className="text-center animate-in">
-        <div className="relative inline-block mb-8">
-          <div className="w-24 h-24 rounded-full bg-primary-600/10 border border-primary-500/20 flex items-center justify-center mx-auto">
-            <BookOpen size={40} className="text-primary-400" />
+      <div className="text-center animate-in max-w-md">
+        <div className="relative inline-block mb-6">
+          <div className="w-24 h-24 rounded-3xl bg-[#EEF0FF] flex items-center justify-center mx-auto">
+            <BookOpen size={40} className="text-[#4657E8]" />
           </div>
-          <div className="absolute -top-1 -right-1 w-8 h-8 bg-surface-900 rounded-full border border-slate-700 flex items-center justify-center">
-            <span className="text-slate-400 text-lg font-bold">?</span>
+          <div className="absolute -top-2 -right-2 w-8 h-8 bg-[#171B4D] text-white rounded-full flex items-center justify-center text-sm font-bold shadow-card">
+            ?
           </div>
         </div>
 
-        <h1 className="font-display text-6xl font-bold text-white mb-2">404</h1>
-        <h2 className="font-display text-xl font-semibold text-slate-400 mb-4">Page Not Found</h2>
-        <p className="text-slate-500 max-w-sm mx-auto mb-8">
-          The page you're looking for doesn't exist or may have been moved.
-          Perhaps you were looking for a book?
+        <h1 className="font-display text-6xl font-extrabold text-[#171B4D] mb-2">404</h1>
+        <h2 className="font-display text-xl font-bold text-[#171A2E] mb-3">Page Not Found</h2>
+        <p className="text-[#72758C] text-sm mb-8 leading-relaxed">
+          The page you're looking for doesn't exist or may have been moved. Perhaps you were searching for a book?
         </p>
 
         <div className="flex flex-wrap gap-3 justify-center">
@@ -28,7 +27,7 @@ export function NotFoundPage() {
           </Link>
           <Link to="/search" className="btn-outline">
             <Search size={16} />
-            Search Books
+            Explore Books
           </Link>
         </div>
       </div>

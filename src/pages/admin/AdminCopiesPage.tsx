@@ -137,10 +137,10 @@ export function AdminCopiesPage() {
     <div className="admin-layout">
       <AdminSidebar />
       <div className="admin-content animate-in">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="font-display text-xl font-bold text-white">Physical Copies</h1>
-            <p className="text-slate-500 text-sm">{filtered.length} copies</p>
+            <h1 className="font-display text-2xl font-bold text-[#171A2E]">Book Copies</h1>
+            <p className="text-[#72758C] text-sm">{filtered.length} physical copies</p>
           </div>
           <button id="add-copy-btn" className="btn-primary btn-sm" onClick={openAdd}>
             <Plus size={15} /> Add Copy
@@ -148,24 +148,24 @@ export function AdminCopiesPage() {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-3 mb-4">
+        <div className="flex flex-wrap gap-3 mb-5">
           <div className="relative flex-1 min-w-40">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#72758C]" />
             <input
               type="search"
-              placeholder="Search accession, rack…"
-              className="input pl-8 h-9 text-sm"
+              placeholder="Search accession #, rack…"
+              className="input pl-9 h-10 text-sm"
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             />
           </div>
           <select
-            className="input h-9 text-sm !w-auto min-w-[180px]"
+            className="input h-10 text-sm !w-auto min-w-[200px]"
             value={filterBookId}
             onChange={(e) => { setFilterBookId(e.target.value); setPage(1); }}
           >
             {bookOptions.map((o) => (
-              <option key={o.value} value={o.value} className="bg-slate-800">{o.label}</option>
+              <option key={o.value} value={o.value} className="bg-white text-[#171A2E]">{o.label}</option>
             ))}
           </select>
         </div>
@@ -173,10 +173,10 @@ export function AdminCopiesPage() {
         <div className="card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-800/50 border-b border-slate-700/50">
+              <thead className="bg-[#F7F8FC] border-b border-slate-200">
                 <tr>
-                  {['Accession #', 'Book', 'Location', 'Status', 'Condition', 'Actions'].map((h) => (
-                    <th key={h} className="text-left px-4 py-3 text-xs text-slate-500 font-medium uppercase tracking-wide whitespace-nowrap">
+                  {['Copy ID', 'Book Title', 'Rack / Row / Shelf', 'Status', 'Condition', 'Actions'].map((h) => (
+                    <th key={h} className="text-left px-4 py-3 text-xs text-[#72758C] font-semibold uppercase tracking-wider whitespace-nowrap">
                       {h}
                     </th>
                   ))}
@@ -187,26 +187,26 @@ export function AdminCopiesPage() {
                   Array.from({ length: 5 }).map((_, i) => <TableRowSkeleton key={i} cols={6} />)
                 ) : paged.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-12 text-center text-slate-500">No copies found</td>
+                    <td colSpan={6} className="px-4 py-12 text-center text-[#72758C]">No copies found</td>
                   </tr>
                 ) : (
                   paged.map((copy) => (
-                    <tr key={copy.id} className="border-b border-slate-700/30 hover:bg-slate-800/30">
-                      <td className="px-4 py-3 font-mono font-semibold text-white">{copy.accessionNumber}</td>
-                      <td className="px-4 py-3 text-slate-400 max-w-[160px] truncate">{getBookTitle(copy.bookId)}</td>
-                      <td className="px-4 py-3">
-                        <span className="font-mono text-xs text-slate-300">
+                    <tr key={copy.id} className="border-b border-slate-100 hover:bg-[#F7F8FC]/60">
+                      <td className="px-4 py-3.5 font-mono font-bold text-[#171A2E]">{copy.accessionNumber}</td>
+                      <td className="px-4 py-3.5 text-[#171A2E] font-medium max-w-[180px] truncate">{getBookTitle(copy.bookId)}</td>
+                      <td className="px-4 py-3.5">
+                        <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#EEF0FF] text-[#171B4D]">
                           {copy.rackId} / {copy.rowNumber} / {copy.shelfId}
                         </span>
                       </td>
-                      <td className="px-4 py-3"><AvailabilityBadge status={copy.status} /></td>
-                      <td className="px-4 py-3 text-slate-400 text-xs">{copy.condition ?? '—'}</td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5"><AvailabilityBadge status={copy.status} /></td>
+                      <td className="px-4 py-3.5 text-[#72758C] text-xs">{copy.condition ?? '—'}</td>
+                      <td className="px-4 py-3.5">
                         <div className="flex gap-1">
-                          <button className="btn-ghost btn-sm !px-2 !py-1" onClick={() => openEdit(copy)} title="Edit">
+                          <button className="btn-ghost btn-sm !px-2 !py-1.5" onClick={() => openEdit(copy)} title="Edit">
                             <Edit2 size={13} />
                           </button>
-                          <button className="btn-ghost btn-sm !px-2 !py-1 text-red-400" onClick={() => setDeleteTarget(copy)} title="Delete">
+                          <button className="btn-ghost btn-sm !px-2 !py-1.5 text-[#EF5365] hover:bg-rose-50" onClick={() => setDeleteTarget(copy)} title="Delete">
                             <Trash2 size={13} />
                           </button>
                         </div>
@@ -218,7 +218,7 @@ export function AdminCopiesPage() {
             </table>
           </div>
           {totalPages > 1 && (
-            <div className="px-4 py-3 border-t border-slate-700/50 flex justify-end">
+            <div className="px-4 py-3 border-t border-slate-100 flex justify-end">
               <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
             </div>
           )}

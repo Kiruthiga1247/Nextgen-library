@@ -210,10 +210,10 @@ export function AdminBooksPage() {
       <AdminSidebar />
       <div className="admin-content animate-in">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="font-display text-xl font-bold text-white">Books</h1>
-            <p className="text-slate-500 text-sm">{filtered.length} titles</p>
+            <h1 className="font-display text-2xl font-bold text-[#171A2E]">Books</h1>
+            <p className="text-[#72758C] text-sm">{filtered.length} titles in catalogue</p>
           </div>
           <button
             id="add-book-btn"
@@ -225,23 +225,23 @@ export function AdminBooksPage() {
         </div>
 
         {/* Toolbar */}
-        <div className="flex flex-wrap gap-3 mb-4">
+        <div className="flex flex-wrap items-center gap-3 mb-5">
           <div className="relative flex-1 min-w-48">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#72758C]" />
             <input
               type="search"
-              placeholder="Search books…"
-              className="input pl-8 h-9 text-sm"
+              placeholder="Search books by title, author, or ISBN…"
+              className="input pl-9 h-10 text-sm"
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             />
           </div>
-          <label className="flex items-center gap-2 text-sm text-slate-400 cursor-pointer">
+          <label className="flex items-center gap-2 text-sm text-[#72758C] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={showArchived}
               onChange={(e) => setShowArchived(e.target.checked)}
-              className="rounded border-slate-600 bg-slate-800 text-primary-600"
+              className="rounded border-slate-300 text-[#4657E8] focus:ring-[#4657E8]"
             />
             Show archived
           </label>
@@ -251,10 +251,10 @@ export function AdminBooksPage() {
         <div className="card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-800/50 border-b border-slate-700/50">
+              <thead className="bg-[#F7F8FC] border-b border-slate-200">
                 <tr>
                   {['Title', 'Authors', 'Category', 'Copies', 'Status', 'Actions'].map((h) => (
-                    <th key={h} className="text-left px-4 py-3 text-xs text-slate-500 font-medium uppercase tracking-wide whitespace-nowrap">
+                    <th key={h} className="text-left px-4 py-3 text-xs text-[#72758C] font-semibold uppercase tracking-wider whitespace-nowrap">
                       {h}
                     </th>
                   ))}
@@ -265,49 +265,57 @@ export function AdminBooksPage() {
                   Array.from({ length: 5 }).map((_, i) => <TableRowSkeleton key={i} cols={6} />)
                 ) : paged.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-12 text-center text-slate-500">
-                      <BookOpen size={28} className="mx-auto mb-2 text-slate-700" />
+                    <td colSpan={6} className="px-4 py-12 text-center text-[#72758C]">
+                      <BookOpen size={28} className="mx-auto mb-2 text-slate-300" />
                       No books found
                     </td>
                   </tr>
                 ) : (
                   paged.map((book) => (
-                    <tr key={book.id} className="border-b border-slate-700/30 hover:bg-slate-800/30">
-                      <td className="px-4 py-3">
-                        <div>
-                          <p className="font-medium text-white max-w-xs truncate">{book.title}</p>
-                          <p className="text-xs text-slate-500 font-mono">{book.isbn}</p>
+                    <tr key={book.id} className="border-b border-slate-100 hover:bg-[#F7F8FC]/60">
+                      <td className="px-4 py-3.5">
+                        <div className="flex items-center gap-3">
+                          <div
+                            className="w-8 h-10 rounded-lg flex items-center justify-center flex-shrink-0"
+                            style={{ background: book.coverColor ?? '#171B4D' }}
+                          >
+                            <BookOpen size={13} className="text-white/80" />
+                          </div>
+                          <div>
+                            <p className="font-semibold text-[#171A2E] max-w-xs truncate">{book.title}</p>
+                            <p className="text-xs text-[#72758C] font-mono">{book.isbn}</p>
+                          </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-slate-400 max-w-[150px] truncate">
+                      <td className="px-4 py-3.5 text-[#72758C] max-w-[160px] truncate">
                         {book.authors.join(', ')}
                       </td>
-                      <td className="px-4 py-3">
-                        <span className="badge bg-slate-700/60 text-slate-300 border-slate-600/50 text-xs">
+                      <td className="px-4 py-3.5">
+                        <span className="badge bg-[#EEF0FF] text-[#4657E8] text-xs">
                           {book.category}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-center">
-                        <span className="text-emerald-400 font-medium">{book.availableCopies}</span>
-                        <span className="text-slate-600">/{book.totalCopies}</span>
+                      <td className="px-4 py-3.5 text-center">
+                        <span className="text-[#18B77A] font-semibold">{book.availableCopies}</span>
+                        <span className="text-[#72758C]">/{book.totalCopies}</span>
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         {book.isArchived
                           ? <span className="badge badge-cancelled">Archived</span>
                           : <AvailabilityBadge status={book.availableCopies > 0 ? 'available' : 'borrowed'} />
                         }
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         <div className="flex items-center gap-1">
                           <button
-                            className="btn-ghost btn-sm !px-2 !py-1"
+                            className="btn-ghost btn-sm !px-2 !py-1.5"
                             title="Edit"
                             onClick={() => setModalBook(book)}
                           >
                             <Edit2 size={14} />
                           </button>
                           <button
-                            className="btn-ghost btn-sm !px-2 !py-1 text-amber-400"
+                            className="btn-ghost btn-sm !px-2 !py-1.5 text-[#F4A62A] hover:bg-amber-50"
                             title={book.isArchived ? 'Restore' : 'Archive'}
                             onClick={() => setArchiveTarget(book)}
                           >
@@ -322,7 +330,7 @@ export function AdminBooksPage() {
             </table>
           </div>
           {totalPages > 1 && (
-            <div className="px-4 py-3 border-t border-slate-700/50 flex justify-end">
+            <div className="px-4 py-3 border-t border-slate-100 flex justify-end">
               <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
             </div>
           )}

@@ -47,10 +47,10 @@ export function Pagination({ page, totalPages, onPageChange, className }: Pagina
             onClick={() => onPageChange(p)}
             aria-current={p === page ? 'page' : undefined}
             className={clsx(
-              'w-8 h-8 rounded-lg text-sm font-medium transition-colors',
+              'w-9 h-9 rounded-xl text-sm font-semibold transition-colors',
               p === page
-                ? 'bg-primary-600 text-white'
-                : 'text-slate-400 hover:bg-slate-700 hover:text-white'
+                ? 'bg-[#4657E8] text-white shadow-sm'
+                : 'text-[#72758C] hover:bg-[#EEF0FF] hover:text-[#4657E8]'
             )}
           >
             {p}

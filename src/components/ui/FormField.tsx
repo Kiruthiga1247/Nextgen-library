@@ -16,10 +16,10 @@ export function FormField({ label, error, required, hint, className, children, i
     <div className={clsx('flex flex-col gap-1', className)}>
       <label className="label" htmlFor={id}>
         {label}
-        {required && <span className="text-red-400 ml-1">*</span>}
+        {required && <span className="text-[#EF5365] ml-1">*</span>}
       </label>
       {children}
-      {hint && !error && <p className="text-slate-500 text-xs">{hint}</p>}
+      {hint && !error && <p className="text-[#72758C] text-xs">{hint}</p>}
       {error && <p className="error-msg" role="alert">{error}</p>}
     </div>
   );
@@ -76,10 +76,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       {...props}
     >
       {placeholder && (
-        <option value="" className="bg-slate-800">{placeholder}</option>
+        <option value="" className="bg-white text-[#171A2E]">{placeholder}</option>
       )}
       {options.map((o) => (
-        <option key={o.value} value={o.value} className="bg-slate-800">
+        <option key={o.value} value={o.value} className="bg-white text-[#171A2E]">
           {o.label}
         </option>
       ))}

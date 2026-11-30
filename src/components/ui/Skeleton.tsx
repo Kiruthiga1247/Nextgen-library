@@ -32,7 +32,7 @@ export function BookCardSkeleton() {
 
 export function TableRowSkeleton({ cols = 5 }: { cols?: number }) {
   return (
-    <tr className="border-b border-slate-700/50">
+    <tr className="border-b border-slate-100">
       {Array.from({ length: cols }).map((_, i) => (
         <td key={i} className="px-4 py-3">
           <div className="h-4 skeleton rounded w-3/4" />

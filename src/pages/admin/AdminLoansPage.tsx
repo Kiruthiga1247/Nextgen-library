@@ -129,23 +129,23 @@ export function AdminLoansPage() {
     <div className="admin-layout">
       <AdminSidebar />
       <div className="admin-content animate-in">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
-            <h1 className="font-display text-xl font-bold text-white">Issue / Return</h1>
-            <p className="text-slate-500 text-sm">{filtered.length} loan records</p>
+            <h1 className="font-display text-2xl font-bold text-[#171A2E]">Loans & Circulation</h1>
+            <p className="text-[#72758C] text-sm">{filtered.length} loan records</p>
           </div>
           <button id="issue-book-btn" className="btn-primary btn-sm" onClick={openIssueModal}>
             <ArrowLeftRight size={15} /> Issue Book
           </button>
         </div>
 
-        <div className="flex gap-3 mb-4">
+        <div className="flex gap-3 mb-5">
           <div className="relative flex-1 min-w-48">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#72758C]" />
             <input
               type="search"
-              placeholder="Search student, book, accession…"
-              className="input pl-8 h-9 text-sm"
+              placeholder="Search student, book, accession #…"
+              className="input pl-9 h-10 text-sm"
               value={searchQuery}
               onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
             />
@@ -155,10 +155,10 @@ export function AdminLoansPage() {
         <div className="card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead className="bg-slate-800/50 border-b border-slate-700/50">
+              <thead className="bg-[#F7F8FC] border-b border-slate-200">
                 <tr>
                   {['Book', 'Student', 'Accession #', 'Issued', 'Due', 'Status', 'Action'].map((h) => (
-                    <th key={h} className="text-left px-4 py-3 text-xs text-slate-500 font-medium uppercase tracking-wide whitespace-nowrap">
+                    <th key={h} className="text-left px-4 py-3 text-xs text-[#72758C] font-semibold uppercase tracking-wider whitespace-nowrap">
                       {h}
                     </th>
                   ))}
@@ -169,29 +169,29 @@ export function AdminLoansPage() {
                   Array.from({ length: 5 }).map((_, i) => <TableRowSkeleton key={i} cols={7} />)
                 ) : paged.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="px-4 py-12 text-center text-slate-500">No loan records</td>
+                    <td colSpan={7} className="px-4 py-12 text-center text-[#72758C]">No loan records</td>
                   </tr>
                 ) : (
                   paged.map((loan) => {
                     const isActive = loan.status === 'active' || loan.status === 'overdue';
                     return (
-                      <tr key={loan.id} className="border-b border-slate-700/30 hover:bg-slate-800/30">
-                        <td className="px-4 py-3 text-white max-w-[160px] truncate">{loan.bookTitle}</td>
-                        <td className="px-4 py-3 text-slate-400">{loan.studentName}</td>
-                        <td className="px-4 py-3 font-mono text-xs text-slate-300">{loan.accessionNumber}</td>
-                        <td className="px-4 py-3 text-slate-400 text-xs">
+                      <tr key={loan.id} className="border-b border-slate-100 hover:bg-[#F7F8FC]/60">
+                        <td className="px-4 py-3.5 font-semibold text-[#171A2E] max-w-[180px] truncate">{loan.bookTitle}</td>
+                        <td className="px-4 py-3.5 text-[#72758C]">{loan.studentName}</td>
+                        <td className="px-4 py-3.5 font-mono text-xs text-[#171B4D] font-semibold">{loan.accessionNumber}</td>
+                        <td className="px-4 py-3.5 text-[#72758C] text-xs">
                           {loan.issuedAt?.toDate?.()?.toLocaleDateString() ?? '—'}
                         </td>
-                        <td className="px-4 py-3 text-xs">
-                          <span className={loan.status === 'overdue' ? 'text-red-400' : 'text-slate-400'}>
+                        <td className="px-4 py-3.5 text-xs">
+                          <span className={loan.status === 'overdue' ? 'text-[#EF5365] font-semibold' : 'text-[#72758C]'}>
                             {loan.dueAt?.toDate?.()?.toLocaleDateString() ?? '—'}
                           </span>
                         </td>
-                        <td className="px-4 py-3"><AvailabilityBadge status={loan.status} /></td>
-                        <td className="px-4 py-3">
+                        <td className="px-4 py-3.5"><AvailabilityBadge status={loan.status} /></td>
+                        <td className="px-4 py-3.5">
                           {isActive && (
                             <button
-                              className="btn-success btn-sm !py-1"
+                              className="btn-success btn-sm !py-1.5"
                               onClick={() => handleReturn(loan)}
                               disabled={returning === loan.id}
                               id={`return-btn-${loan.id}`}
@@ -209,7 +209,7 @@ export function AdminLoansPage() {
             </table>
           </div>
           {totalPages > 1 && (
-            <div className="px-4 py-3 border-t border-slate-700/50 flex justify-end">
+            <div className="px-4 py-3 border-t border-slate-100 flex justify-end">
               <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />
             </div>
           )}
@@ -232,9 +232,9 @@ export function AdminLoansPage() {
             </FormField>
 
             {selectedCopy && (
-              <div className="bg-slate-800/60 rounded-lg p-3 text-sm">
-                <p className="text-white font-medium">{selectedCopy.book.title}</p>
-                <p className="text-slate-400 text-xs font-mono mt-1">
+              <div className="bg-[#EEF0FF] border border-primary-100 rounded-xl p-3.5 text-sm">
+                <p className="text-[#171A2E] font-semibold">{selectedCopy.book.title}</p>
+                <p className="text-[#4657E8] text-xs font-mono mt-1">
                   {selectedCopy.rackId} / Row {selectedCopy.rowNumber} / {selectedCopy.shelfId}
                 </p>
               </div>

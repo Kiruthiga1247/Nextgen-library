@@ -46,25 +46,25 @@ export function Modal({ isOpen, onClose, title, children, size = 'md', className
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fade-in"
+        className="absolute inset-0 bg-[#171B4D]/50 backdrop-blur-sm animate-fade-in"
         onClick={onClose}
       />
       {/* Panel */}
       <div
         ref={dialogRef}
         className={clsx(
-          'relative w-full glass border border-slate-600/50 rounded-2xl shadow-glass',
+          'relative w-full bg-white border border-slate-200 rounded-2xl shadow-glass max-h-[90vh] overflow-y-auto',
           'animate-scale-in',
           SIZE_MAP[size],
           className
         )}
       >
         {title && (
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-700/50">
-            <h2 className="text-lg font-semibold text-white font-display">{title}</h2>
+          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 sticky top-0 bg-white z-10">
+            <h2 className="text-lg font-bold text-[#171A2E] font-display">{title}</h2>
             <button
               onClick={onClose}
-              className="btn-ghost btn-sm !px-2 !py-1.5 text-slate-400 hover:text-white"
+              className="btn-ghost btn-sm !px-2 !py-1.5"
               aria-label="Close dialog"
             >
               <X size={18} />
@@ -98,7 +98,7 @@ export function ConfirmModal({
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} size="sm">
-      <p className="text-slate-300 text-sm mb-6">{message}</p>
+      <p className="text-[#72758C] text-sm mb-6">{message}</p>
       <div className="flex gap-3 justify-end">
         <button className="btn-secondary btn-sm" onClick={onClose} disabled={loading}>
           {cancelLabel}
