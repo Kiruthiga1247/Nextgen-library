@@ -45,7 +45,7 @@ export function SearchBar({
 
   const sizeClasses = {
     sm: 'h-9 text-sm pl-9 pr-10',
-    md: 'h-12 text-sm pl-11 pr-12',
+    md: 'h-11 text-sm pl-10 pr-12',
     lg: 'h-14 text-base pl-12 pr-28',
   };
 
@@ -57,7 +57,7 @@ export function SearchBar({
         <Search
           size={iconSizes[size]}
           className={clsx(
-            'absolute left-3.5 top-1/2 -translate-y-1/2 text-[#72758C] pointer-events-none',
+            'absolute left-3.5 top-1/2 -translate-y-1/2 text-[#77766F] pointer-events-none',
             size === 'lg' && 'left-4'
           )}
         />
@@ -71,9 +71,9 @@ export function SearchBar({
           autoFocus={autoFocus}
           autoComplete="off"
           className={clsx(
-            'w-full bg-white border border-slate-200 text-[#171A2E] placeholder-[#72758C] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#4657E8]/30 focus:border-[#4657E8]',
+            'w-full font-sans bg-white border border-[#E9E3D9] text-[#252923] placeholder-[#77766F] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#254D3A]/25 focus:border-[#254D3A]',
             sizeClasses[size],
-            size === 'lg' ? 'rounded-2xl shadow-card' : 'rounded-xl shadow-soft'
+            size === 'lg' ? 'rounded-xl shadow-sm' : 'rounded-lg'
           )}
           aria-label="Search books"
         />
@@ -83,7 +83,7 @@ export function SearchBar({
             type="button"
             onClick={handleClear}
             className={clsx(
-              'absolute top-1/2 -translate-y-1/2 text-[#72758C] hover:text-[#171A2E] transition-colors p-1',
+              'absolute top-1/2 -translate-y-1/2 text-[#77766F] hover:text-[#252923] transition-colors p-1',
               size === 'lg' ? 'right-24' : 'right-10'
             )}
             aria-label="Clear search"
@@ -95,10 +95,10 @@ export function SearchBar({
         <button
           type="submit"
           className={clsx(
-            'absolute right-2 top-1/2 -translate-y-1/2',
+            'absolute right-2 top-1/2 -translate-y-1/2 font-sans',
             size === 'lg'
-              ? 'btn-primary btn-sm !py-2.5 !px-4 rounded-xl'
-              : 'btn-ghost btn-sm !px-2.5'
+              ? 'bg-[#254D3A] hover:bg-[#1E3D2D] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors'
+              : 'p-2 rounded-md text-[#77766F] hover:text-[#254D3A] hover:bg-[#F8F5EF] transition-colors'
           )}
           aria-label="Submit search"
         >

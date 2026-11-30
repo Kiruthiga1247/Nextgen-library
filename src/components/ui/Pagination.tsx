@@ -30,7 +30,7 @@ export function Pagination({ page, totalPages, onPageChange, className }: Pagina
       aria-label="Pagination"
     >
       <button
-        className="btn-ghost btn-sm !px-2"
+        className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#E9E3D9] text-[#77766F] hover:bg-[#F8F5EF] hover:text-[#252923] disabled:opacity-40 disabled:cursor-not-allowed transition-colors font-sans"
         onClick={() => onPageChange(page - 1)}
         disabled={page <= 1}
         aria-label="Previous page"
@@ -40,17 +40,17 @@ export function Pagination({ page, totalPages, onPageChange, className }: Pagina
 
       {pages.map((p, i) =>
         p === 'ellipsis' ? (
-          <span key={`e-${i}`} className="px-2 text-slate-500 text-sm">…</span>
+          <span key={`e-${i}`} className="px-2 text-[#77766F] text-sm">…</span>
         ) : (
           <button
             key={p}
             onClick={() => onPageChange(p)}
             aria-current={p === page ? 'page' : undefined}
             className={clsx(
-              'w-9 h-9 rounded-xl text-sm font-semibold transition-colors',
+              'w-9 h-9 rounded-lg text-sm font-semibold transition-colors font-sans',
               p === page
-                ? 'bg-[#4657E8] text-white shadow-sm'
-                : 'text-[#72758C] hover:bg-[#EEF0FF] hover:text-[#4657E8]'
+                ? 'bg-[#254D3A] text-white shadow-sm'
+                : 'text-[#77766F] border border-[#E9E3D9] hover:bg-[#F8F5EF] hover:text-[#252923]'
             )}
           >
             {p}
@@ -59,7 +59,7 @@ export function Pagination({ page, totalPages, onPageChange, className }: Pagina
       )}
 
       <button
-        className="btn-ghost btn-sm !px-2"
+        className="w-9 h-9 flex items-center justify-center rounded-lg border border-[#E9E3D9] text-[#77766F] hover:bg-[#F8F5EF] hover:text-[#252923] disabled:opacity-40 disabled:cursor-not-allowed transition-colors font-sans"
         onClick={() => onPageChange(page + 1)}
         disabled={page >= totalPages}
         aria-label="Next page"
